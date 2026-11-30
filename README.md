@@ -61,3 +61,32 @@ Danach auf GitHub einen **Pull Request** erstellen.
 - ✅ Neue Endpunkte vorher im Team absprechen
 - ✅ Nach dem Merge: Branch löschen
 - ❌ Keine Passwörter committen – `db.properties` bleibt lokal
+
+## 👀 Pull Request & Review – wer macht was?
+
+**1. Autor (wer den Code geschrieben hat)**
+- Branch pushen → auf GitHub **„Compare & pull request“** klicken → **„Create pull request“**
+- Im Team Bescheid sagen: „PR #… ist offen, wer reviewt?“
+
+**2. Reviewer (ein anderer Dev – nie der Autor selbst!)**
+- PR öffnen → Tab **„Files changed“** → Änderungen lesen
+- Oben rechts **„Review changes“** klicken und wählen:
+  - ✅ **Approve** = passt, kann rein
+  - 💬 **Comment** = nur eine Frage / ein Hinweis
+  - ❌ **Request changes** = bitte noch ändern
+- Bei „Request changes“: Autor ändert den Code und pusht nochmal auf **denselben** Branch – der PR aktualisiert sich automatisch.
+
+**3. Merge (macht der Autor)**
+- Nach 1× Approve wird der grüne Button **„Merge pull request“** aktiv
+- Autor klickt **Merge** → dann **„Delete branch“**
+- Jetzt ist der Code auf `main` ✅
+
+| Frage | Antwort |
+|---|---|
+| Wer prüft? | Ein anderer Dev aus dem Team |
+| Wer gibt die Freigabe? | Der Reviewer (1 Approve reicht) |
+| Wer merged auf `main`? | Der Autor, nach dem Approve |
+| Darf ich meinen eigenen PR approven? | ❌ Nein, GitHub erlaubt das nicht |
+
+**Reihenfolge Review (rotierend):** Dev 1 → Dev 2 → Dev 3 → Dev 4 → Dev 1
+Im Daily Scrum fragen: *„Gibt es offene PRs? Wer reviewt?“*
