@@ -16,7 +16,7 @@ export const LOG_FILE = path.join(DATA_DIR, 'server.log');
 
 const rawPort = process.env.PORT;
 export const PORT = rawPort !== undefined && rawPort !== '' && Number.isInteger(Number(rawPort)) ? Number(rawPort) : 3456;
-export const HOST = '127.0.0.1';
+export const HOST = process.env.HOST || '127.0.0.1';
 
 // Versionsnummer zentral aus package.json (eine Quelle für Mac und Windows)
 export const VERSION = (() => {
