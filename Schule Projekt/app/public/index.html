@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bücher der besonderen Art</title>
+  <meta name="description" content="Bücher der besonderen Art – ausgewählte Erstausgaben, Leinenbände und vergriffene Titel aus allen Fächern.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Schriften: Inter (Oberfläche) + Cormorant Garamond (Wortmarke, Überschriften).
+       Fällt Google Fonts aus, greifen die System-Fallbacks aus tokens.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p>Erstausgaben, Leinenbände &amp; vergriffene Titel · <strong>Versandkostenfrei ab 50&nbsp;€</strong></p>
+        <p class="topbar-demo"><a href="#/wer-wir-sind">Familie Lehmann – seit 1979</a> · <a href="#/autor-werden">Autor werden</a> · Demo-Shop</p>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <!-- Wortmarke -->
+      <a class="wordmark" href="#/" aria-label="Bücher der besonderen Art – zur Startseite">
+        <span class="wm-main" aria-hidden="true">Bücher</span>
+        <span class="wm-orn" aria-hidden="true"><span class="wm-diamond"></span></span>
+        <span class="wm-sub" aria-hidden="true">der besonderen Art</span>
+      </a>
+
+      <!-- Zentrale Suche im eBay-Stil: Feld + Fach-Auswahl + Knopf -->
+      <form class="search" id="search-form" role="search" aria-label="Bücher durchsuchen">
+        <div class="search-field">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <label class="visually-hidden" for="search-q">Suchbegriff</label>
+          <input class="search-input" id="search-q" name="q" type="search" placeholder="Titel, Autor, ISBN oder Stichwort" autocomplete="off" enterkeyhint="search">
+          <label class="visually-hidden" for="search-fach">Fach</label>
+          <select class="search-select" id="search-fach" name="fach">
+            <option value="">Alle Fächer</option>
+          </select>
+        </div>
+        <button class="btn btn-primary search-btn" type="submit">
+          <span class="search-btn-text">Suchen</span>
+          <svg class="search-btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+      </form>
+
+      <!-- Rolle/Konto + Warenkorb -->
+      <div class="header-actions">
+        <div class="account" id="account">
+          <button class="account-btn" id="account-btn" type="button" aria-expanded="false" aria-controls="account-menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <span class="account-text">
+              <span class="account-hello">Angemeldet als</span>
+              <span class="account-role" id="account-role">Gast</span>
+            </span>
+            <svg class="account-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="account-menu" id="account-menu" hidden></div>
+        </div>
+
+        <a class="cart-link" id="cart-link" href="#/warenkorb" aria-label="Warenkorb, leer">
+          <span class="cart-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+            <span class="cart-count" id="cart-count" data-count="0" aria-hidden="true">0</span>
+          </span>
+          <span class="cart-text">Warenkorb</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Kategorienleiste nach Fächern (auf Mobil horizontal scrollbar) -->
+    <nav class="catnav" aria-label="Fächer">
+      <div class="container">
+        <ul class="catnav-list" id="catnav-list">
+          <li><a href="#/suche" data-fach="">Alle Bücher</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <noscript>
+      <div class="container section"><p class="alert">Bitte aktivieren Sie JavaScript, um den Shop zu nutzen.</p></div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-inverse" href="#/" aria-label="Bücher der besonderen Art – zur Startseite">
+          <span class="wm-main" aria-hidden="true">Bücher</span>
+          <span class="wm-orn" aria-hidden="true"><span class="wm-diamond"></span></span>
+          <span class="wm-sub" aria-hidden="true">der besonderen Art</span>
+        </a>
+        <p>Ausgewählte Erstausgaben, Leinenbände und vergriffene Titel – mit Sorgfalt geprüft und verpackt.</p>
+      </div>
+      <nav class="footer-col" aria-label="Sortiment">
+        <h2 class="footer-title">Sortiment</h2>
+        <ul>
+          <li><a href="#/">Startseite</a></li>
+          <li><a href="#/suche">Alle Bücher</a></li>
+          <li><a href="#/suche?sort=newest">Neu eingetroffen</a></li>
+          <li><a href="#/autoren">Unsere Autoren</a></li>
+          <li><a href="#/wer-wir-sind">Wer wir sind</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Service">
+        <h2 class="footer-title">Service</h2>
+        <ul>
+          <li><a href="#/konto">Mein Konto</a></li>
+          <li><a href="#/konto/bestellungen">Meine Bestellungen</a></li>
+          <li><a href="#/merkliste">Merkliste</a></li>
+          <li><a href="#/warenkorb">Warenkorb</a></li>
+          <li><a href="#/postfach">Demo-Postfach</a></li>
+          <li><a href="#/autor-werden">Autor werden</a></li>
+          <li><a href="#/autor">Autorenbereich</a></li>
+          <li><a href="#/login">Verwaltung</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">Versand &amp; Zahlung</h2>
+        <ul class="footer-facts">
+          <li>Standard 3,90&nbsp;€ – ab 50&nbsp;€ kostenlos</li>
+          <li>Express 9,90&nbsp;€</li>
+          <li>Rechnung, Vorkasse, PayPal (Demo)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="footer-year">2026</span> Bücher der besonderen Art <span class="footer-version" id="footer-version"></span></p>
+        <p class="footer-demo"><strong>Demo-Shop – keine echten Zahlungen.</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast-Meldungen -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

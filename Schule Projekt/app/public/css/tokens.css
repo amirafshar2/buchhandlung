@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Design-Tokens – Bücher der besonderen Art
+   Ausschließlich Schwarz, Weiß und Grautöne. Jede Farbe der Oberfläche
+   kommt aus dieser Datei. Kontrastwerte gegen Weiß in Klammern.
+   ========================================================================== */
+:root {
+  /* --- Graustufen-Palette ------------------------------------------------ */
+  --c-black: #0b0b0b;          /* Tiefschwarz für Akzente, Rahmen im Fokus */
+  --c-ink: #111111;            /* Primärflächen, Knöpfe (18.9:1) */
+  --c-ink-hover: #333333;      /* Hover auf dunklen Flächen */
+  --c-text: #1b1b1b;           /* Fließtext (16.9:1) */
+  --c-text-2: #3f3f3f;         /* Sekundärtext (10.4:1) */
+  --c-muted: #5c5c5c;          /* Hinweise, Metadaten (6.7:1) */
+  --c-faint: #707070;          /* Kleinste Hilfstexte (4.95:1) */
+  --c-field: #8a8a8a;          /* Rahmen von Eingabefeldern (3.4:1, UI-Komponente) */
+  --c-line-strong: #c8c8c8;    /* Deutlichere Trennlinien */
+  --c-line: #e2e2e2;           /* Feine 1px-Linien */
+  --c-line-soft: #ededed;      /* Sehr zarte Linien */
+  --c-bg: #ffffff;             /* Seitenhintergrund */
+  --c-bg-soft: #f6f6f6;        /* Bühnen, Seitenleisten */
+  --c-bg-mute: #efefef;        /* Skeleton, Hover-Flächen */
+  --c-bg-deep: #e4e4e4;        /* Skeleton-Glanz, Fortschrittsbalken-Spur */
+  --c-inverse: #111111;        /* Invertierte Flächen (Erfolg, Footer) */
+  --c-on-inverse: #ffffff;     /* Text auf invertierten Flächen */
+  --c-on-inverse-2: #c4c4c4;   /* Sekundärtext auf Schwarz (11:1) */
+  --c-on-inverse-line: #3a3a3a;/* Linien auf Schwarz */
+  --c-overlay: rgba(10, 10, 10, 0.5); /* Dialog-Hintergrund */
+
+  /* Ersatzcover-Töne (deterministisch je Buch-ID gewählt) */
+  --cf-1: #151515;
+  --cf-2: #f3f3f3;
+  --cf-3: #d9d9d9;
+  --cf-4: #2b2b2b;
+  --cf-5: #e9e9e9;
+  --cf-6: #4b4b4b;
+  --cf-7: #fafafa;
+  --cf-8: #bdbdbd;
+
+  /* --- Typografie -------------------------------------------------------- */
+  --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, "Times New Roman", serif;
+
+  --fs-xs: 0.75rem;    /* 12px */
+  --fs-sm: 0.875rem;   /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-md: 1.125rem;   /* 18px */
+  --fs-lg: 1.375rem;   /* 22px */
+  --fs-xl: 1.875rem;   /* 30px */
+  --fs-2xl: 2.5rem;    /* 40px */
+  --fs-display: clamp(2.6rem, 5.6vw, 4.75rem);
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-base: 1.55;
+
+  --track-caps: 0.16em;  /* Sperrsatz für Versalien */
+
+  /* --- Abstände ---------------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  --container: 1320px;
+  --gutter: clamp(16px, 3.2vw, 40px);
+
+  /* --- Formen ------------------------------------------------------------ */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* --- Schatten (nur Grau) ---------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-book: 0 1px 1px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.1);
+  --shadow-book-hover: 0 2px 3px rgba(0, 0, 0, 0.1), 0 14px 28px rgba(0, 0, 0, 0.16);
+
+  /* --- Bewegung ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --t-fast: 150ms;
+  --t: 200ms;
+  --t-slow: 250ms;
+
+  /* --- Fokus ------------------------------------------------------------- */
+  --focus-color: var(--c-black);
+
+  /* Ebenen */
+  --z-header: 30;
+  --z-menu: 40;
+  --z-toast: 60;
+}
+
+/* Bewegung reduzieren, wenn das System es wünscht */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t: 0ms;
+    --t-slow: 0ms;
+  }
+}

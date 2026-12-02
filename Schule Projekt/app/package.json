@@ -1,0 +1,18 @@
+{
+  "name": "buecher-der-besonderen-art",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Online-Buchhandel „Bücher der besonderen Art“ – Node.js mit MySQL-Datenbank",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/",
+    "test:sql": "node --test tests/"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.0"
+  }
+}

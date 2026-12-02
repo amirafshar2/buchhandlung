@@ -1,0 +1,3 @@
+Bücher der besonderen Art 1.1.0 – Shop läuft auf http://localhost:3456
+(Daten: /Users/francesco/Sleeping Projects/Projects/Schule Projekt/app/data – Beenden mit Strg+C)
+Fehler: MySQL ist unter 127.0.0.1:3306 nicht erreichbar. Bitte den MySQL-Server starten (Mac: „brew services start mysql“, Windows: Dienst „MySQL80“ starten) und die Zugangsdaten in app/data/config.json („datenbank“) prüfen.
