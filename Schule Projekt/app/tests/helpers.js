@@ -14,7 +14,7 @@ const SERVER = path.join(APP_DIR, 'server', 'server.js');
 // bei MySQL, aber mit dem eingebauten SQLite (kein MySQL-Server nötig).
 export const TEST_DB = process.env.BDA_TEST_DB || (process.env.npm_lifecycle_event === 'test:sql' ? 'sqlite' : 'json');
 
-export const TEST_KUNDE = { name: 'Erika Mustermann', email: 'erika@example.de', password: 'geheim123' };
+export const TEST_KUNDE = { name: 'Erika Mustermann', email: 'erika@example.de', password: 'Geheim-123' };
 
 /** Startet einen frischen Server. Rückgabe: { base, port, root, dataDir, publicDir, api, raw, stop } */
 export async function startServer({ env = {}, port = 0 } = {}) {

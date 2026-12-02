@@ -11,7 +11,7 @@ after(async () => { await s?.stop(); });
 const bearer = (token) => ({ headers: { Authorization: `Bearer ${token}` } });
 const mails = async (email) => (await s.api('GET', '/api/postfach?email=' + encodeURIComponent(email))).json;
 
-async function registrieren(name, email, password = 'sicher1234') {
+async function registrieren(name, email, password = 'Sicher-1234') {
   const r = await s.api('POST', '/api/kunden/registrieren', { name, email, password });
   assert.equal(r.status, 201, JSON.stringify(r.json));
   return r.json.token;
@@ -27,12 +27,12 @@ describe('Story 1: Registrieren', () => {
   });
 
   test('Konto wird erstellt, Passwort nicht im Klartext zurückgegeben', async () => {
-    const r = await s.api('POST', '/api/kunden/registrieren', { name: 'Anna Lese', email: 'Anna@Example.de', password: 'buecher123' });
+    const r = await s.api('POST', '/api/kunden/registrieren', { name: 'Anna Lese', email: 'Anna@Example.de', password: 'Buecher-123' });
     assert.equal(r.status, 201);
     assert.equal(r.json.role, 'kunde');
     assert.equal(r.json.customer.email, 'anna@example.de');
     assert.ok(r.json.token);
-    assert.ok(!JSON.stringify(r.json).includes('buecher123'));
+    assert.ok(!JSON.stringify(r.json).includes('Buecher-123'));
     assert.ok(!('passwordHash' in r.json.customer));
     const me = await s.api('GET', '/api/auth/me', undefined, bearer(r.json.token));
     assert.equal(me.json.role, 'kunde');
@@ -40,7 +40,7 @@ describe('Story 1: Registrieren', () => {
   });
 
   test('E-Mail darf nur einmal verwendet werden (auch in anderer Schreibweise)', async () => {
-    const r = await s.api('POST', '/api/kunden/registrieren', { name: 'Zweite Anna', email: 'ANNA@example.de', password: 'anders1234' });
+    const r = await s.api('POST', '/api/kunden/registrieren', { name: 'Zweite Anna', email: 'ANNA@example.de', password: 'Anders-1234' });
     assert.equal(r.status, 409);
     assert.ok(r.json.fields.email);
   });
@@ -48,7 +48,7 @@ describe('Story 1: Registrieren', () => {
 
 describe('Story 2: Anmelden', () => {
   test('Login mit E-Mail und Passwort', async () => {
-    const r = await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'buecher123' });
+    const r = await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'Buecher-123' });
     assert.equal(r.status, 200);
     assert.equal(r.json.customer.name, 'Anna Lese');
   });
@@ -64,7 +64,7 @@ describe('Story 2: Anmelden', () => {
   });
 
   test('Abmelden macht das Token ungültig', async () => {
-    const { json } = await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'buecher123' });
+    const { json } = await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'Buecher-123' });
     assert.equal((await s.api('POST', '/api/auth/logout', undefined, bearer(json.token))).status, 204);
     assert.equal((await s.api('GET', '/api/kunden/ich', undefined, bearer(json.token))).status, 401);
   });
@@ -87,18 +87,18 @@ describe('Story 3: Passwort zurücksetzen', () => {
     assert.match(mail.body, new RegExp(`http://127\\.0\\.0\\.1:${s.port}/#/passwort-neu`));
 
     assert.equal((await s.api('POST', '/api/kunden/passwort-neu', { token, password: 'kurz' })).status, 400);
-    const ok = await s.api('POST', '/api/kunden/passwort-neu', { token, password: 'neuesPasswort1' });
+    const ok = await s.api('POST', '/api/kunden/passwort-neu', { token, password: 'Neues-Passwort1' });
     assert.equal(ok.status, 200);
-    assert.equal((await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'buecher123' })).status, 401);
-    assert.equal((await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'neuesPasswort1' })).status, 200);
-    assert.equal((await s.api('POST', '/api/kunden/passwort-neu', { token, password: 'nochmal12345' })).status, 400);
+    assert.equal((await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'Buecher-123' })).status, 401);
+    assert.equal((await s.api('POST', '/api/kunden/anmelden', { email: 'anna@example.de', password: 'Neues-Passwort1' })).status, 200);
+    assert.equal((await s.api('POST', '/api/kunden/passwort-neu', { token, password: 'Nochmal-12345' })).status, 400);
   });
 
   test('Unbekannte Adresse: gleiche Antwort, aber keine Mail', async () => {
     const r = await s.api('POST', '/api/kunden/passwort-vergessen', { email: 'unbekannt@example.de' });
     assert.equal(r.status, 200);
     assert.deepEqual(await mails('unbekannt@example.de'), []);
-    assert.equal((await s.api('POST', '/api/kunden/passwort-neu', { token: 'a'.repeat(64), password: 'egal12345' })).status, 400);
+    assert.equal((await s.api('POST', '/api/kunden/passwort-neu', { token: 'a'.repeat(64), password: 'Egal-12345' })).status, 400);
   });
 });
 
@@ -177,7 +177,7 @@ describe('Bestellen mit Konto (Story 13–17, 21)', () => {
     assert.equal((await s.api('POST', `/api/books/${id}/bewertungen`, { stars: 7 }, bearer(ctx.token))).status, 400);
     const r1 = await s.api('POST', `/api/books/${id}/bewertungen`, { stars: 5, comment: 'Wunderbar erhalten.' }, bearer(ctx.token));
     assert.equal(r1.status, 201);
-    const clara = (await s.api('POST', '/api/kunden/anmelden', { email: 'clara@example.de', password: 'sicher1234' })).json.token;
+    const clara = (await s.api('POST', '/api/kunden/anmelden', { email: 'clara@example.de', password: 'Sicher-1234' })).json.token;
     await s.api('POST', `/api/books/${id}/bewertungen`, { stars: 2, comment: 'Nicht meins.' }, bearer(clara));
     // Zweite Bewertung desselben Kunden ersetzt die erste
     await s.api('POST', `/api/books/${id}/bewertungen`, { stars: 4, comment: 'Doch ganz gut.' }, bearer(clara));
@@ -205,7 +205,7 @@ describe('Bestellen mit Konto (Story 13–17, 21)', () => {
     assert.equal(list.find((e) => e.bookId === a.id).book.title, a.title);
 
     // Gespeichert im Konto: gilt auch nach neuer Anmeldung
-    const again = (await s.api('POST', '/api/kunden/anmelden', { email: 'bert@example.de', password: 'sicher1234' })).json.token;
+    const again = (await s.api('POST', '/api/kunden/anmelden', { email: 'bert@example.de', password: 'Sicher-1234' })).json.token;
     assert.equal((await s.api('GET', '/api/merkliste', undefined, bearer(again))).json.length, 2);
 
     assert.equal((await s.api('DELETE', `/api/merkliste/${a.id}`, undefined, bearer(ctx.token))).status, 204);

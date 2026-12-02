@@ -3,8 +3,8 @@ import { api } from '../../api.js';
 import { navigate } from '../../router.js';
 import { startSession, getRole } from '../../store.js';
 import { html, mount, icon, setTitle, toast, busy, setFieldError, clearFieldErrors, errorAlert } from '../../ui.js';
-import { isValidEmail } from '../../format.js';
-import { MIN_PASSWORD_LENGTH } from '../../constants.js';
+import { isValidEmail, checkPersonName, checkPassword } from '../../format.js';
+import { MIN_PASSWORD_LENGTH, PASSWORD_HINT } from '../../constants.js';
 
 /** Nur interne Shop-Pfade als Rücksprungziel zulassen (kein Admin, keine fremden Adressen) */
 export function safeNext(value, fallback = '/konto') {
@@ -133,7 +133,7 @@ export function renderRegistrieren(ctx, main) {
     body: html`
       ${textField('rg-name', 'name', 'Vor- und Nachname', 'name')}
       ${textField('rg-email', 'email', 'E-Mail-Adresse', 'email', 'email')}
-      ${passwordField('rg-password', 'password', 'Passwort', 'new-password', `Mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`)}
+      ${passwordField('rg-password', 'password', 'Passwort', 'new-password', PASSWORD_HINT)}
       ${passwordField('rg-password2', 'password2', 'Passwort wiederholen', 'new-password')}
       <button class="btn btn-primary btn-lg btn-block" type="submit">Konto anlegen</button>
       <p class="hint" style="text-align:center">Schon registriert? <a href="#/anmelden${weiterParam(next)}">Anmelden</a></p>`,
@@ -143,15 +143,17 @@ export function renderRegistrieren(ctx, main) {
     e.preventDefault();
     errorBox.innerHTML = '';
     const data = {
-      name: form.elements.name.value.trim(),
+      name: form.elements.name.value.trim().replace(/\s+/g, ' '),
       email: form.elements.email.value.trim(),
       password: form.elements.password.value,
     };
     const errors = {};
-    if (!data.name) errors.name = 'Bitte Vor- und Nachnamen angeben.';
+    const nameError = checkPersonName(data.name);
+    if (nameError) errors.name = nameError;
     if (!data.email) errors.email = 'Bitte eine E-Mail-Adresse angeben.';
     else if (!isValidEmail(data.email)) errors.email = 'Bitte eine gültige E-Mail-Adresse wie name@beispiel.de angeben.';
-    if (data.password.length < MIN_PASSWORD_LENGTH) errors.password = `Das Passwort muss mindestens ${MIN_PASSWORD_LENGTH} Zeichen lang sein.`;
+    const pwError = checkPassword(data.password, MIN_PASSWORD_LENGTH);
+    if (pwError) errors.password = pwError;
     if (form.elements.password2.value !== data.password) errors.password2 = 'Die beiden Passwörter stimmen nicht überein.';
     if (showErrors(form, errors)) return;
 
@@ -215,7 +217,7 @@ export function renderPasswortNeu(ctx, main) {
     sub: 'Legen Sie ein neues Passwort für Ihr Konto fest.',
     iconName: 'key',
     body: html`
-      ${passwordField('pn-password', 'password', 'Neues Passwort', 'new-password', `Mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`)}
+      ${passwordField('pn-password', 'password', 'Neues Passwort', 'new-password', PASSWORD_HINT)}
       ${passwordField('pn-password2', 'password2', 'Passwort wiederholen', 'new-password')}
       <button class="btn btn-primary btn-lg btn-block" type="submit">Passwort speichern</button>`,
   });
@@ -229,7 +231,8 @@ export function renderPasswortNeu(ctx, main) {
     errorBox.innerHTML = '';
     const password = form.elements.password.value;
     const errors = {};
-    if (password.length < MIN_PASSWORD_LENGTH) errors.password = `Das Passwort muss mindestens ${MIN_PASSWORD_LENGTH} Zeichen lang sein.`;
+    const pwError = checkPassword(password, MIN_PASSWORD_LENGTH);
+    if (pwError) errors.password = pwError;
     if (form.elements.password2.value !== password) errors.password2 = 'Die beiden Passwörter stimmen nicht überein.';
     if (showErrors(form, errors)) return;
     const reset = busy(form.querySelector('[type="submit"]'), 'Wird gespeichert …');

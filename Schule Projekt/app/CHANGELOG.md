@@ -3,6 +3,17 @@
 Die Versionsnummer steht an genau einer Stelle: `app/package.json`. Server, Footer, `/api/info`
 und alle Startdateien (Windows `.cmd`) lesen sie von dort.
 
+## 2.1.1 – 02.12.2026
+Bug-Fixes zur Registrierung (Story 1), gleiche Regeln im Browser und auf dem Server
+(`server/services/validation.js`, `public/js/format.js`):
+- **Name:** Vor- und Nachname Pflicht, je mindestens 2 Buchstaben; nur Buchstaben (auch Umlaute/Akzente),
+  Leerzeichen, Bindestrich und Apostroph – keine Ziffern oder sonstigen Sonderzeichen. Gilt auch für Autoren.
+- **Passwort:** mindestens 8 Zeichen mit Groß- und Kleinbuchstabe, Ziffer und Sonderzeichen; die Meldung nennt,
+  was noch fehlt. Gilt für Kunden, Autoren und „Passwort neu setzen“. Bestehende Konten können sich weiter anmelden.
+- **E-Mail:** vor dem @ nur Buchstaben a–z, Ziffern und `. _ -` (z. B. `user%name@example.com` wird abgelehnt);
+  keine Punkte am Anfang/Ende oder doppelt. Gilt auch für Bestellungen und Autoren.
+- Neue Tests in `app/tests/registrierung.test.js`.
+
 ## 2.1.0 – 01.12.2026
 - **Autorenkonten:** Autorinnen und Autoren stellen sich vor (`#/autor-werden`: Name, Ort, Webseite, Kurzbiografie)
   und reichen Bücher ein – mit Beschreibung, Leseprobe, Wunschpreis und Auflage.

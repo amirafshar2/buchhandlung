@@ -28,6 +28,8 @@ export const STATUS_LABEL = {
 
 /** Mindestlänge für Kundenpasswörter – wie auf dem Server */
 export const MIN_PASSWORD_LENGTH = 8;
+/** Hinweis unter jedem Feld „neues Passwort“ */
+export const PASSWORD_HINT = `Mindestens ${MIN_PASSWORD_LENGTH} Zeichen, mit Groß- und Kleinbuchstaben, einer Ziffer und einem Sonderzeichen.`;
 
 export const SORTS = [
   { value: 'relevance', label: 'Beste Ergebnisse' },

@@ -88,7 +88,38 @@ export function isValidIsbn(input) {
   return false;
 }
 
-/** Einfache E-Mail-Prüfung (der Server prüft verbindlich) */
+/**
+ * E-Mail-Prüfung – gleiche Regel wie auf dem Server (der Server prüft verbindlich):
+ * vor dem @ nur Buchstaben a–z, Ziffern und . _ - ; Sonderzeichen wie % ! # + sind nicht erlaubt.
+ */
 export function isValidEmail(s) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s ?? '').trim());
+  return /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(String(s ?? '').trim());
+}
+
+/** Vor- und Nachname prüfen – gleiche Regel wie auf dem Server. Rückgabe: Fehlertext oder null */
+export function checkPersonName(name) {
+  const n = String(name ?? '').trim().replace(/\s+/g, ' ');
+  if (!n) return 'Bitte Vor- und Nachnamen angeben.';
+  if (n.length > 120) return 'Der Name darf höchstens 120 Zeichen lang sein.';
+  const parts = n.split(' ');
+  if (!parts.every((p) => /^\p{L}[\p{L}\p{M}]*(?:['’-]\p{L}[\p{L}\p{M}]*)*$/u.test(p))) {
+    return 'Der Name darf nur Buchstaben, Leerzeichen, Bindestrich (-) und Apostroph (\') enthalten.';
+  }
+  if (parts.length < 2) return 'Bitte Vor- und Nachnamen angeben, z. B. Erika Mustermann.';
+  if (parts.some((p) => p.replace(/['’\-\p{M}]/gu, '').length < 2)) return 'Vor- und Nachname müssen jeweils mindestens 2 Buchstaben haben.';
+  return null;
+}
+
+/** Passwort prüfen – gleiche Regel wie auf dem Server. Rückgabe: Fehlertext oder null */
+export function checkPassword(password, minLength = 8) {
+  const pw = String(password ?? '');
+  if (!pw) return 'Bitte ein Passwort angeben.';
+  if (pw.length > 200) return 'Das Passwort darf höchstens 200 Zeichen lang sein.';
+  const missing = [];
+  if (pw.length < minLength) missing.push(`mindestens ${minLength} Zeichen`);
+  if (!/\p{Lu}/u.test(pw)) missing.push('einen Großbuchstaben');
+  if (!/\p{Ll}/u.test(pw)) missing.push('einen Kleinbuchstaben');
+  if (!/\d/.test(pw)) missing.push('eine Ziffer');
+  if (!/[^\p{L}\d\s]/u.test(pw)) missing.push('ein Sonderzeichen (z. B. ! ? - _ #)');
+  return missing.length ? `Das Passwort braucht noch: ${missing.join(', ')}.` : null;
 }

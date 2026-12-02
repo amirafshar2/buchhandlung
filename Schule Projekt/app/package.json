@@ -1,6 +1,6 @@
 {
   "name": "buecher-der-besonderen-art",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "Online-Buchhandel „Bücher der besonderen Art“ – Node.js mit MySQL-Datenbank",
   "type": "module",

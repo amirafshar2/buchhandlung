@@ -3,8 +3,8 @@ import { api } from '../../api.js';
 import { navigate } from '../../router.js';
 import { startSession, getRole } from '../../store.js';
 import { html, mount, icon, setTitle, toast, busy, errorAlert } from '../../ui.js';
-import { isValidEmail } from '../../format.js';
-import { MIN_PASSWORD_LENGTH } from '../../constants.js';
+import { isValidEmail, checkPersonName, checkPassword } from '../../format.js';
+import { MIN_PASSWORD_LENGTH, PASSWORD_HINT } from '../../constants.js';
 import { passwordField, textField, showErrors, card, wirePasswordToggles } from '../kunde/anmeldung.js';
 
 /** Nur Pfade im Autorenbereich als Rücksprungziel */
@@ -13,7 +13,8 @@ const safeAutorNext = (v) => (/^\/autor(\/[^\s]*)?$/.test(String(v || '')) ? Str
 /** Prüfungen der Vorstellung – gleiche Regeln wie auf dem Server */
 export function checkAuthorProfile(data) {
   const errors = {};
-  if (!data.name) errors.name = 'Bitte Ihren Namen bzw. Autorennamen angeben.';
+  const nameError = checkPersonName(data.name);
+  if (nameError) errors.name = nameError;
   if (data.website && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(data.website)) errors.website = 'Bitte eine vollständige Adresse angeben, z. B. https://www.beispiel.de';
   if (data.bio.length < 30) errors.bio = 'Bitte stellen Sie sich in mindestens 30 Zeichen vor.';
   return errors;
@@ -78,7 +79,7 @@ export function renderAutorWerden(ctx, main) {
           <div id="acc-error"></div>
           ${profileFields({}, 'aw')}
           ${textField('aw-email', 'email', 'E-Mail-Adresse', 'email', 'email')}
-          ${passwordField('aw-password', 'password', 'Passwort', 'new-password', `Mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`)}
+          ${passwordField('aw-password', 'password', 'Passwort', 'new-password', PASSWORD_HINT)}
           ${passwordField('aw-password2', 'password2', 'Passwort wiederholen', 'new-password')}
           <button class="btn btn-primary btn-lg btn-block" type="submit">Konto anlegen und vorstellen</button>
         </form>
@@ -96,7 +97,8 @@ export function renderAutorWerden(ctx, main) {
     const errors = checkAuthorProfile(data);
     if (!data.email) errors.email = 'Bitte eine E-Mail-Adresse angeben.';
     else if (!isValidEmail(data.email)) errors.email = 'Bitte eine gültige E-Mail-Adresse wie name@beispiel.de angeben.';
-    if (data.password.length < MIN_PASSWORD_LENGTH) errors.password = `Das Passwort muss mindestens ${MIN_PASSWORD_LENGTH} Zeichen lang sein.`;
+    const pwError = checkPassword(data.password, MIN_PASSWORD_LENGTH);
+    if (pwError) errors.password = pwError;
     if (form.elements.password2.value !== data.password) errors.password2 = 'Die beiden Passwörter stimmen nicht überein.';
     if (showErrors(form, errors)) return;
 

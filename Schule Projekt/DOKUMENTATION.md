@@ -35,7 +35,7 @@ Beenden: das Server-Fenster schließen.
 
 | Nr. | User Story | Wo im Shop | So ist es gelöst |
 |---|---|---|---|
-| 1 | Registrieren | Konto-Menü → „Konto anlegen“ | Pflichtfelder Name, E-Mail, Passwort (mind. 8 Zeichen, zweimal); E-Mail nur einmal (auch in der DB eindeutig) |
+| 1 | Registrieren | Konto-Menü → „Konto anlegen“ | Pflichtfelder Vor- und Nachname (nur Buchstaben, Leerzeichen, - und ', je mind. 2 Buchstaben), E-Mail (vor dem @ nur a–z, 0–9, . _ -), Passwort (mind. 8 Zeichen mit Groß-/Kleinbuchstabe, Ziffer, Sonderzeichen; zweimal); E-Mail nur einmal (auch in der DB eindeutig) |
 | 2 | Anmelden | Konto-Menü → „Anmelden“ | E-Mail + Passwort; Fehlermeldung bei falschen Daten; danach Weiterleitung zur gewünschten Seite |
 | 3 | Passwort zurücksetzen | Anmeldeseite → „Passwort vergessen?“ | E-Mail mit Link (1 Stunde gültig, nur einmal benutzbar); neues Passwort wird gespeichert |
 | 4 | Bücher suchen | Suchfeld oben | Suche nach Titel (auch Autor, ISBN, Beschreibung); beste Treffer zuerst |
@@ -115,6 +115,6 @@ Merklisten-Einträge verschwinden. Ansehen lässt sich alles z. B. mit MySQL Wor
   Anmelde-Tokens nur als Hash in der Datenbank.
 - **Verwaltung:** Konto-Menü → „Zu Admin wechseln“ (Bücher, Bestand, Bestellungen, Status).
 - **Ohne MySQL:** In `config.json` `"typ": "json"` setzen – dann speichert der Shop in JSON-Dateien.
-- **Tests:** im Ordner `app` `npm test` (105 Tests) und `npm run test:sql` (gleiche Tests über die SQL-Schicht).
+- **Tests:** im Ordner `app` `npm test` (114 Tests) und `npm run test:sql` (gleiche Tests über die SQL-Schicht).
 
 Weitere Details: `app/ARCHITEKTUR.md` (API, Datenmodell), `app/CHANGELOG.md` (Änderungen).

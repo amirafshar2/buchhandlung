@@ -96,7 +96,13 @@ export function validateBook(input, { partial = false } = {}) {
   return { value, errors };
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/**
+ * E-Mail-Adresse: vor dem @ nur Buchstaben a–z, Ziffern und . _ -
+ * (kein Punkt am Anfang/Ende, keine zwei Punkte hintereinander);
+ * Domain aus Buchstaben, Ziffern und Bindestrichen, Endung mind. 2 Buchstaben.
+ * Sonderzeichen wie % ! # + * sind damit nicht erlaubt.
+ */
+export const EMAIL_RE = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
 
 export const SHIPPING_OPTIONS = ['standard', 'express'];
 export const PAYMENT_OPTIONS = ['rechnung', 'vorkasse', 'paypal-demo'];
@@ -170,11 +176,11 @@ const str = (v) => (typeof v === 'string' || typeof v === 'number' ? String(v).t
 export function validateRegistration(input, minPasswordLength = 8) {
   const errors = {};
   const i = input && typeof input === 'object' ? input : {};
-  const name = str(i.name);
+  const name = normalizeName(i.name);
   const email = str(i.email).toLowerCase();
   const password = typeof i.password === 'string' ? i.password : '';
-  if (!name) errors.name = 'Bitte Vor- und Nachnamen angeben.';
-  else if (name.length > 120) errors.name = 'Der Name darf höchstens 120 Zeichen lang sein.';
+  const nameError = checkPersonName(name);
+  if (nameError) errors.name = nameError;
   if (!email) errors.email = 'Bitte eine E-Mail-Adresse angeben.';
   else if (email.length > 200 || !EMAIL_RE.test(email)) errors.email = 'Bitte eine gültige E-Mail-Adresse angeben.';
   const pwError = checkPassword(password, minPasswordLength);
@@ -182,11 +188,53 @@ export function validateRegistration(input, minPasswordLength = 8) {
   return { value: { name, email, password }, errors };
 }
 
+/** Mehrere Leerzeichen zu einem zusammenfassen, Ränder abschneiden */
+export const normalizeName = (v) => str(v).replace(/\s+/g, ' ');
+
+// Ein Namensteil: Buchstaben (auch ä, ö, ü, ß, é …), dazwischen höchstens ein Bindestrich oder Apostroph
+const NAME_PART_RE = /^\p{L}[\p{L}\p{M}]*(?:['’-]\p{L}[\p{L}\p{M}]*)*$/u;
+
+/**
+ * Vor- und Nachname (Bug-Fix Registrierung): mindestens zwei Namensteile,
+ * jeder mit mindestens 2 Buchstaben; erlaubt sind nur Buchstaben, Leerzeichen,
+ * Bindestrich und Apostroph – keine Ziffern, keine sonstigen Sonderzeichen.
+ */
+export function checkPersonName(name) {
+  const n = normalizeName(name);
+  if (!n) return 'Bitte Vor- und Nachnamen angeben.';
+  if (n.length > 120) return 'Der Name darf höchstens 120 Zeichen lang sein.';
+  const parts = n.split(' ');
+  if (!parts.every((p) => NAME_PART_RE.test(p))) {
+    return 'Der Name darf nur Buchstaben, Leerzeichen, Bindestrich (-) und Apostroph (\') enthalten.';
+  }
+  if (parts.length < 2) return 'Bitte Vor- und Nachnamen angeben, z. B. Erika Mustermann.';
+  if (parts.some((p) => p.replace(/['’\-\p{M}]/gu, '').length < 2)) return 'Vor- und Nachname müssen jeweils mindestens 2 Buchstaben haben.';
+  return null;
+}
+
+/**
+ * Passwort (Bug-Fix Registrierung): mindestens minLength Zeichen und je mindestens
+ * ein Großbuchstabe, ein Kleinbuchstabe, eine Ziffer und ein Sonderzeichen.
+ * Gilt für Kunden, Autoren und „Passwort neu setzen“.
+ */
 export function checkPassword(password, minLength = 8) {
   if (typeof password !== 'string' || !password) return 'Bitte ein Passwort angeben.';
-  if (password.length < minLength) return `Das Passwort muss mindestens ${minLength} Zeichen lang sein.`;
   if (password.length > 200) return 'Das Passwort darf höchstens 200 Zeichen lang sein.';
+  const missing = passwordMissing(password, minLength);
+  if (missing.length) return `Das Passwort braucht noch: ${missing.join(', ')}.`;
   return null;
+}
+
+/** Was dem Passwort noch fehlt – als Liste lesbarer Punkte */
+export function passwordMissing(password, minLength = 8) {
+  const pw = String(password ?? '');
+  const missing = [];
+  if (pw.length < minLength) missing.push(`mindestens ${minLength} Zeichen`);
+  if (!/\p{Lu}/u.test(pw)) missing.push('einen Großbuchstaben');
+  if (!/\p{Ll}/u.test(pw)) missing.push('einen Kleinbuchstaben');
+  if (!/\d/.test(pw)) missing.push('eine Ziffer');
+  if (!/[^\p{L}\d\s]/u.test(pw)) missing.push('ein Sonderzeichen (z. B. ! ? - _ #)');
+  return missing;
 }
 
 /**
@@ -226,12 +274,12 @@ export function validateReview(input) {
 export function validateAuthorProfile(input) {
   const errors = {};
   const i = input && typeof input === 'object' ? input : {};
-  const name = str(i.name);
+  const name = normalizeName(i.name);
   const city = str(i.city);
   const website = str(i.website);
   const bio = str(i.bio);
-  if (!name) errors.name = 'Bitte Ihren Namen bzw. Autorennamen angeben.';
-  else if (name.length > 120) errors.name = 'Der Name darf höchstens 120 Zeichen lang sein.';
+  const nameError = checkPersonName(name);
+  if (nameError) errors.name = nameError;
   if (city.length > 120) errors.city = 'Der Ort ist zu lang.';
   if (website && (website.length > 200 || !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(website))) {
     errors.website = 'Bitte eine vollständige Adresse angeben, z. B. https://www.beispiel.de';

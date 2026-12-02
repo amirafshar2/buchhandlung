@@ -28,7 +28,7 @@ describe('Autor stellt sich vor', () => {
   });
 
   test('Konto mit Vorstellung wird angelegt, Rolle „autor“, Willkommensmail', async () => {
-    const r = await s.api('POST', '/api/autoren/registrieren', { name: 'Tom Feder', email: 'Tom@Example.de', password: 'feder1234', city: 'Kiel', bio: BIO });
+    const r = await s.api('POST', '/api/autoren/registrieren', { name: 'Tom Feder', email: 'Tom@Example.de', password: 'Feder-1234', city: 'Kiel', bio: BIO });
     assert.equal(r.status, 201, JSON.stringify(r.json));
     assert.equal(r.json.role, 'autor');
     assert.equal(r.json.author.email, 'tom@example.de');
@@ -41,8 +41,8 @@ describe('Autor stellt sich vor', () => {
   });
 
   test('E-Mail nur einmal, Anmelden klappt, falsches Passwort nicht', async () => {
-    assert.equal((await s.api('POST', '/api/autoren/registrieren', { name: 'Doppelt', email: 'tom@example.de', password: 'feder1234', bio: BIO })).status, 409);
-    assert.equal((await s.api('POST', '/api/autoren/anmelden', { email: 'tom@example.de', password: 'feder1234' })).status, 200);
+    assert.equal((await s.api('POST', '/api/autoren/registrieren', { name: 'Doppelt Feder', email: 'tom@example.de', password: 'Feder-1234', bio: BIO })).status, 409);
+    assert.equal((await s.api('POST', '/api/autoren/anmelden', { email: 'tom@example.de', password: 'Feder-1234' })).status, 200);
     assert.equal((await s.api('POST', '/api/autoren/anmelden', { email: 'tom@example.de', password: 'falsch999' })).status, 401);
   });
 
@@ -154,8 +154,8 @@ describe('Admin prüft Anfragen', () => {
   });
 
   test('Namensänderung im Profil zieht den Autor des Buchs mit', async () => {
-    await s.api('PUT', '/api/autoren/ich', { name: 'Tom F. Feder', city: 'Kiel', bio: BIO }, bearer(tom));
-    assert.equal((await s.api('GET', `/api/books/${bookId}`)).json.author, 'Tom F. Feder');
+    await s.api('PUT', '/api/autoren/ich', { name: 'Tom Friedrich Feder', city: 'Kiel', bio: BIO }, bearer(tom));
+    assert.equal((await s.api('GET', `/api/books/${bookId}`)).json.author, 'Tom Friedrich Feder');
   });
 });
 
