@@ -13,7 +13,7 @@ Als Team bauen wir gemeinsam einen Online-Buchhandel – mit Sprints, User Stori
 | Rolle | Name |
 |---|---|
 | Product Owner / Scrum Master | Daniel S., Yevgeniy D. |
-| Entwicklung | Francesco V. (Hauptentwicklung), Amir A. (Repo, Server & Deployment), Steve H. |
+| Entwicklung | Amir A., Francesco V., Steve H. – wir entwickeln alle gemeinsam |
 | Test | Rustam S. |
 
 ## 🔄 So arbeiten wir (Scrum)
